@@ -1,19 +1,10 @@
 import java.lang.reflect.Method;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
-/**
- * 练 1 + 练 2：扫描 @Route、打印路由表、并按 path + method 分发调用
- *
- * 这就是 Spring MVC 的 DispatcherServlet 的极简版：
- *   启动时扫一遍控制器 → 建立 Map<"METHOD 路径", Method> → 请求来了查表 → 反射调用
- * 区别只是 Spring 用 ASM/字节码扫描整个包，我们这里只扫一个对象的方法。
- */
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 /**
  * 练 1/练 2：自定义路由注解
  *
@@ -21,6 +12,12 @@ import java.lang.annotation.Target;
  *   @Retention(RUNTIME)  ← 最关键：默认是 CLASS，运行期反射读不到！
  *   @Target(METHOD)      ← 限定只能标在方法上
  *   （@Documented 可选，只是让 javadoc 显示）
+ *
+ * 练 1 + 练 2：扫描 @Route、打印路由表、并按 path + method 分发调用
+ *
+ * 这就是 Spring MVC 的 DispatcherServlet 的极简版：
+ *   启动时扫一遍控制器 → 建立 Map<"METHOD 路径", Method> → 请求来了查表 → 反射调用
+ * 区别只是 Spring 用 ASM/字节码扫描整个包，我们这里只扫一个对象的方法。
  *
  * 注解本身不带逻辑，逻辑在"读取注解的人"（RouterDemo）里——
  * 这就是所有框架（Spring 的 @RequestMapping、JAX-RS 的 @Path）的最小原型。
